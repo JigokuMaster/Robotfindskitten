@@ -1,0 +1,21 @@
+/*
+ ============================================================================
+ Name		: Robotfindskitten.hrh
+ Author	  : JigokuMaster
+ Copyright   : Your copyright notice
+ Description : This file contains declarations for constants of Robotfindskitten.
+ The file can be included in C++ or resource file.
+ ============================================================================
+ */
+#ifndef __ROBOTFINDSKITTEN_HRH__
+#define __ROBOTFINDSKITTEN_HRH__
+
+#define _UID3 0xe4cea5f0
+
+// Robotfindskitten enumerate command codes
+enum TRobotfindskittenIds
+	{
+	ECmdChangeScreenMode = 0x6001 // start value must not be 0
+	};
+
+#endif // __ROBOTFINDSKITTEN_HRH__

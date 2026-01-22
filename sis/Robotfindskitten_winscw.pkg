@@ -1,0 +1,43 @@
+; Installation file for Robotfindskitten application
+;
+; This is an auto-generated PKG file by Carbide.
+; This file uses variables specific to Carbide builds that will not work
+; on command-line builds. If you want to use this generated PKG file from the
+; command-line tools you will need to modify the variables with the appropriate
+; values: E:\S60_3rd_FP2_SDK_v1.1\, winscw, udeb
+;
+;Language - standard language definitions
+&EN
+
+; standard SIS file header
+#{"Robotfindskitten"},(0xe4cea5f0),1,0,0
+
+;Localised Vendor name
+%{"JigokuMaster, Mert Çakır"} : "JigokuMaster, Mert Çakır"
+
+;Supports Series 60 v 3.0
+[0x101F7961], 0, 0, 0, {"Series60ProductID"}
+
+;Supports S60 5th Edition
+[0x1028315F], 0, 0, 0, {"Series60ProductID"}
+
+;Supports Symbian^3
+[0x20022E6D], 0, 0, 0, {"Series60ProductID"}
+
+
+;Files to install
+;You should change the source paths to match that of your environment
+;<source> <destination>
+"E:\S60_3rd_FP2_SDK_v1.1\epoc32\release\winscw\udeb\Robotfindskitten.exe"		-"!:\sys\bin\Robotfindskitten.exe"
+"E:\S60_3rd_FP2_SDK_v1.1\epoc32\data\z\resource\apps\Robotfindskitten.rsc"		-"!:\resource\apps\Robotfindskitten.rsc"
+"E:\S60_3rd_FP2_SDK_v1.1\epoc32\data\z\private\10003a3f\apps\Robotfindskitten_reg.rsc"	-"!:\private\10003a3f\import\apps\Robotfindskitten_reg.rsc"
+"E:\S60_3rd_FP2_SDK_v1.1\epoc32\release\winscw\udeb\z\resource\apps\Robotfindskitten.mif" -"!:\resource\apps\Robotfindskitten.mif"
+
+"..\data\html\main.html"		-"C:\System\Apps\RFK\main.html"
+"..\data\html\info.html"		-"C:\System\Apps\RFK\info.html"
+"..\data\html\game.html"		-"C:\System\Apps\RFK\game.html"
+"..\data\html\S60BUI.png"		-"C:\System\Apps\RFK\S60BUI.png"
+
+
+;required for application to be covered by backup/restore facility 
+"backup_registration.xml"		-"!:\private\e4cea5f0\backup_registration.xml"

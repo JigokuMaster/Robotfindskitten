@@ -1,0 +1,119 @@
+/*
+============================================================================
+ Name		: Robotfindskitten.rss
+ Author	  : JigokuMaster
+ Copyright   : Your copyright notice
+ Description : This file contains all the resources for the Robotfindskitten.
+============================================================================
+*/
+//  RESOURCE IDENTIFIER
+NAME RFKT	// 4 letter ID
+
+
+//  INCLUDES
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include <appinfo.rh>
+#include "Robotfindskitten.hrh"
+#include "Robotfindskitten.rls"
+
+
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF { buf=""; }
+
+RESOURCE EIK_APP_INFO
+{
+    menubar=r_app_menubar;
+    cba=R_AVKON_SOFTKEYS_OPTIONS_EXIT;
+}
+
+
+RESOURCE AVKON_VIEW r_app_view
+{
+    menubar=r_app_menubar;
+    cba=R_AVKON_SOFTKEYS_OPTIONS_EXIT;
+}
+
+RESOURCE MENU_BAR r_app_menubar
+{
+    titles=
+    {
+	MENU_TITLE
+	{ 
+	    menu_pane=r_app_menupane;
+	}
+    };
+}
+
+
+RESOURCE MENU_PANE r_app_menupane
+{
+    items = {
+
+	MENU_ITEM
+	    {
+		command = ECmdChangeScreenMode;
+		txt = qtn_cmd1_string;
+	    },
+
+	MENU_ITEM
+	    {
+		command = EAknCmdExit;
+		txt = qtn_cmd2_string;
+	    }
+
+    };
+}
+
+RESOURCE DIALOG r_screenmodes_dialog
+    {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items =
+        {
+        DLG_LINE
+            {
+            type = EAknCtListQueryControl;
+            id = EListQueryControl;
+            control = AVKON_LIST_QUERY_CONTROL
+                {
+                listtype = EAknCtSinglePopupMenuListBox;
+                heading = "Screen Mode:";
+                listbox = LISTBOX
+                    {
+                    flags = EAknListBoxSelectionList;
+                    array_id = r_screenmode_items;
+                    };
+                };
+            }
+        };
+    }
+
+RESOURCE ARRAY r_screenmode_items
+{
+	items =
+		{
+		LBUF { txt = "Full"; },
+		LBUF { txt = "Normal"; },
+		LBUF { txt = "Landscape"; }
+		};
+}
+
+
+RESOURCE LOCALISABLE_APP_INFO r_localisable_app_info
+{
+    short_caption = qtn_shortcaption_string;
+    caption_and_icon = CAPTION_AND_ICON_INFO
+        {
+            caption = qtn_caption_string;
+            number_of_icons = 1;
+            icon_file = "\\resource\\apps\\Robotfindskitten.mif";
+        
+        };
+}
+    
+
+// End of File

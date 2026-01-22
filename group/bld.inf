@@ -1,0 +1,29 @@
+/*
+============================================================================
+ Name		: bld.inf
+ Author	  : JigokuMaster
+ Copyright   : Your copyright notice
+ Description : This file provides the information required for building the
+				whole of a Robotfindskitten.
+============================================================================
+*/
+
+PRJ_PLATFORMS
+WINSCW ARMV5 GCCE
+
+PRJ_EXPORTS
+
+//..\Data\main.html ..\winscw\c\System\Apps\RFK\main.html
+
+
+PRJ_MMPFILES
+
+	gnumakefile Icons_scalable_dc.mk
+	// help compiler is not always available; see similar comment in *.pkg file
+	//gnumakefile ../help/build_help.mk
+
+
+
+PRJ_MMPFILES
+
+Robotfindskitten.mmp

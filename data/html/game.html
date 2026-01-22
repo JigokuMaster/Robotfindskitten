@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Robotfindskitten</title>
+    <style>
+        body { background:#000; color:#0F0; font-family:monospace; margin:0; padding:0; overflow:hidden; }
+        #s { height:35px; border-bottom:1px solid #0F0; font-size:12px; padding:2px; background:#111; width:100%; }
+        #g { width:100%; height: auto; overflow: auto; background:#000; }
+        .e { position:absolute; width:20px; height:20px; text-align:center; line-height:20px; font-weight:bold; }
+        #r { color:red; z-index:10; }
+        .i { color:#06F; z-index:5; }
+    </style>
+</head>
+<body onload="start()">
+    <div id="s">robotfindskitten</div>
+    <div id="g"></div>
+
+    <script>
+
+	/***
+	Source - https://stackoverflow.com/questions/3437786/get-the-size-of-the-screen-current-web-page-and-browser-window
+
+	Posted by Michael, modified by community. See post 'Timeline' for change history
+
+	Retrieved 2026-01-10, License - CC BY-SA 3.0 
+	***/
+
+
+	var WinWidth = window.innerWidth
+|| document.documentElement.clientWidth
+|| document.body.clientWidth;
+	var WinHeight = window.innerHeight
+|| document.documentElement.clientHeight
+|| document.body.clientHeight;
+	var ItemBaseSize = 20;
+	var AreaRows = WinWidth/ItemBaseSize;
+	var AreaColumns = WinHeight/ItemBaseSize;
+	var ItemXEnd = WinWidth - ItemBaseSize;
+	var ItemYEnd = WinHeight - ItemBaseSize;
+	var AreaYStart = 40; /*topbar height + 5px padding*/
+        var rx=100, ry=100, items=[], done=false;
+        var desc = [" That's just an old tin can.",
+            " A box of dancing mechanical pencils. They dance! They sing!",
+            " A digital clock. It's stuck at 2:17 PM.",
+            " I don't know what that is, but it's not kitten.",
+            " An empty shopping bag. Paper or plastic?",
+            " Could it be... a big ugly bowling trophy?",
+            " A coat hanger hovers in thin air. Odd.",
+            " 404: Kitten Not Found.",
+            " An old Nokia battery. It still seems fully charged.",
+            " A Fujitsu F900iC. It is the first device to support FeliCa!",
+            " A freshly-baked pumpkin pie.",
+            " ONE HUNDRED THOUSAND CARPET FIBERS!!!!!",
+            " Oh no! its not kitten",
+            " A lone, forgotten comma, sits here, sobbing.",
+            " This is a Nokia E7!",
+            " Forever EKERN-EXEC 3 !!!",
+            " You stumble upon Bill Gates' stand-up act.",
+            " An 80286 machine.",
+            " An ARM machine.",
+            " Aselsan 1919, a Turkish phone. But it has nothing to do with cats.",
+            " One Nokia 500. The screen is still intact.",
+            " To infinity and beyond",
+            " It's Richard Nixon's nose!",
+            " It's another robot, more advanced in design than you but strangely immobile.",
+            " A robot playing Pathway to Glory on an N-Gage.",
+            " A Fujitsu F801i with a broken screen for kids who want to use Symbian.",
+            " Just some stuff.",
+            " This might be the fountain of youth, but you'll never know.",
+            " The non-kitten item bites!",
+            " A chain hanging from two posts reminds you of the Gateway Arch.",
+            " A mathematician calculates the halting probability of a Turing machine.",
+            " A technical university in Australia.",
+            " It's the blink tag!",
+            " It's an inverted billiard ball!",
+            " The intermission from a 1930s silent movie.",
+            " It's your favorite game - robotfindscatan!",
+            " The ionosphere seems charged with meaning.",
+            " The number 22.  Could this be a COINCIDENCE?!",
+            " The document type definition for a Kitten Object Model.",
+            " A club for those who misunderstood Ghazali. Perfect for idiots.",
+            " This is Motorola Odin! But you're looking for something different.",
+            " a Sendo X user guide",
+            " A Fujitsu F-01G. This is the latest Symbian-running model.",
+            " A black hole",
+            " You found netkit! Way to go, robot!",
+            " A caboodle.",
+            " A grin",
+            " A hedgehog. It looks like it knows something important.",
+            " Run away!  Run away!",
+            " You find a bright shiny penny.",
+            " A gold-plated Psion Series 3!",
+            " Hey, I bet you thought this was kitten.",
+            " A lotus. You make an interesting pair.",
+            " An N8 with Reborn CFW installed!",
+            " It's a bug.",
+            " It's a bird",
+            " It's a Elop!!!",
+            " A screwdriver.",
+            " It's a squad of Keystone Kops.",
+            " There is an opulent throne here.",
+            " It's Death.",
+            " A child born a year before his mother",
+            " An Nokia N70",
+            " It's a copy of the robotfindskitten EULA.",
+            " This is an anagram.",
+            " Oh boy! Grub! Er, grubs.",
+            " This object is like an analogy.",
+            " A helicopter has crashed here.",
+            " It's a banana! Oh, joy!",
+            " This kind of looks like kitten, but it's not.",
+            " A patch of mushrooms grows here.",
+            " IT'S ALIVE! AH HA HA HA HA!",
+            " Look out! Exclamation points!",
+            " Oh Symbian Donna!",
+            " A forgotten telephone switchboard.",
+            " A forgotten telephone switchboard operator.",
+            " A parrot, kipping on its back.",
+            " A robot comedian. You feel amused",
+            " ...thingy???",
+            " Yes! says the bit",
+            " No! says the bit.",
+            " The letters O and R.",
+            " Dear robot, you may have already won our 10 MILLION DOLLAR prize..."];
+
+
+	function isItemOverlapping(x, y)
+	{
+	    for(var i=0; i<items.length; i++)
+	    {
+		var ix = items[i].x;
+		var iy = items[i].y;
+		var xEnd = x+ItemBaseSize;
+		var yEnd = y+ItemBaseSize;
+
+		if ( (ix >= x && ix <= xEnd) && (iy >= y && iy <= yEnd) )
+		{
+		    return true;
+                }
+            }
+	    return false;
+	}
+
+	function genItemPos()
+	{
+	    	   
+	    var x;
+	    var y;
+	    do {
+		x = Math.floor(Math.random()*AreaRows)*ItemBaseSize;
+                y = AreaYStart + (Math.floor(Math.random()*AreaColumns)*ItemBaseSize);
+
+		x = Math.min(x, ItemXEnd);
+		y = Math.min(y, ItemYEnd);
+	    }
+	    while (isItemOverlapping(x, y));
+	    return {'x': x, 'y': y};	    
+	}
+
+	/*function start_d()
+	{
+	    try{
+		start();
+	    }
+	    catch(e){
+		alert(""+e);
+	    }
+	}*/
+
+        function start() {
+            var area = document.getElementById('g');
+            // --- KARIŞTIRMA (SHUFFLE) İŞLEMİ ---
+            // Diziyi kopyala ki orijinali bozulmasın
+            var pool = desc.slice(0);
+
+            // Fisher-Yates Karıştırma Algoritması (S60 Uyumlu)
+            for (var j, x, i = pool.length; i; j = Math.floor(Math.random() * i), x = pool[--i], pool[i] = pool[j], pool[j] = x);
+            
+	    var letters = "ABCDEFGHIJKLMNOPRSTUWYZ@%&*";
+            // 20 Esya + 1 Kedi
+            for(var i=0; i<21; i++) {
+                var el = document.createElement('div');
+                el.className = 'e i';
+
+                el.innerHTML = letters.charAt(Math.floor(Math.random() * letters.length));
+
+		var pos = genItemPos();
+		var tx = pos.x;
+		var ty = pos.y;
+
+		//el.style.position = 'absolute';
+                el.style.left = tx +'px';
+                el.style.top = ty +'px';
+                area.appendChild(el);
+
+                // Artık rastgele sayı değil, karıştırılmış sıradan seçiyoruz
+                // pool[i] kullanarak her seferinde farklı bir cümle garanti ediyoruz.
+                items.push({x:tx, y:ty, k:(i==0), m:pool[i]});
+            }
+
+            // Robotu Olustur
+            var r = document.createElement('div');
+            r.id = 'r'; r.className = 'e'; r.innerHTML = '#';
+            area.appendChild(r);
+            draw(r, rx, ry);
+            
+            document.onkeydown = function(e) {
+                if(done) return;
+                var k = e.keyCode;
+                var nx = rx, ny = ry;
+
+                if(k==37) nx-=20;      // Sol
+                else if(k==38) ny-=20; // Ust
+                else if(k==39) nx+=20; // Sag
+                else if(k==40) ny+=20; // Alt
+                else return;
+
+                // Ekran Sinir Kontrolu (240x280)
+                if(nx<0 || nx>ItemXEnd || ny<AreaYStart || ny>ItemYEnd) return;
+
+                // ÇARPIŞMA KONTROLÜ (Kesin Kontrol)
+                var hit = null;
+                for(var j=0; j<items.length; j++) {
+                    if(items[j].x == nx && items[j].y == ny) {
+                        hit = items[j];
+                        break;
+                    }
+                }
+
+                if(hit) {
+                    rx = nx; ry = ny;
+		    draw(r, rx, ry);
+                    if(hit.k) {
+                        done = true;
+                        r.innerHTML = "!"; // Bazı S60'lar kalbi göstermiyor, ! en garantisi
+                        msg("Meow! You found the kitten!");
+                        setTimeout(function(){
+                            alert("Way to go, robot!\nYou found kitten <3");
+                            location.reload();
+                        }, 100);
+                    } else {
+                        msg(hit.m); // Sadece mesajı göster, nx/ny'ye gitme (üzerinden geçmez)
+                    }
+                } else {
+                    // Yol boşsa ilerle
+                    rx = nx; ry = ny;
+                    draw(r, rx, ry);
+                    msg("");
+                }
+            };
+            msg("Find the kitten...");
+        }
+
+        function draw(el, x, y) { el.style.left = x+'px'; el.style.top = y+'px'; }
+        function msg(t) { document.getElementById('s').innerHTML = t; }
+    </script>
+</body>
+</html>
